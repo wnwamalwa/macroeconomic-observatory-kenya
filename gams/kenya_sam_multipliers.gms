@@ -27,7 +27,7 @@ Sets
    sec(en) 'production sectors'   / agr, man, con, trd, trn, fin, ict, pub /
    fac(en) 'factors'              / lab, cap /;
 
-Alias (ac,acp), (en,enp), (sec,secp);
+Alias (ac,acp), (en,enp,inj), (sec,secp,sj);
 
 $include sam_data.inc
 
@@ -40,7 +40,8 @@ Parameters
 rowtot(ac)  = sum(acp, SAM(ac,acp));
 coltot(acp) = sum(ac,  SAM(ac,acp));
 imbal(ac)   = rowtot(ac) - coltot(ac);
-abort$(smax(ac, abs(imbal(ac))) > 1e-3) "SAM is not balanced", imbal;
+* values are stored to 3 decimals, so allow for rounding (KSh bn)
+abort$(smax(ac, abs(imbal(ac))) > 0.05) "SAM is not balanced", imbal;
 
 * ------------------------------------------------------------------ coefficients
 Parameter A(ac,acp) 'average expenditure propensities (column shares)';
@@ -72,22 +73,22 @@ Parameters
    M(en,enp)    'SAM multiplier matrix'
    L(sec,secp)  'Leontief Type I inverse';
 
-loop(enp,
+loop(inj,
    z(en)  = 0;
-   z(enp) = 1;
+   z(inj) = 1;
    Y.l(en) = 1;
    solve sammod using cns;
    abort$(sammod.modelStat <> 15 and sammod.modelStat <> 16) "SAM model did not solve";
-   M(en,enp) = Y.l(en);
+   M(en,inj) = Y.l(en);
 );
 
-loop(secp,
-   zx(sec)  = 0;
-   zx(secp) = 1;
+loop(sj,
+   zx(sec) = 0;
+   zx(sj)  = 1;
    XO.l(sec) = 1;
    solve iomod using cns;
    abort$(iomod.modelStat <> 15 and iomod.modelStat <> 16) "IO model did not solve";
-   L(sec,secp) = XO.l(sec);
+   L(sec,sj) = XO.l(sec);
 );
 
 Parameter mult(sec,*) 'multipliers per KSh 1 of extra demand for each sector';
