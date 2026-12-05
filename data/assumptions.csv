@@ -1,0 +1,15 @@
+parameter,value,note
+c_mix,0.30 0.25 0.00 0.12 0.08 0.05 0.04 0.16,by sector: agr man con trd trn fin ict pub
+g_mix,0.00 0.05 0.02 0.00 0.03 0.02 0.03 0.85,by sector: agr man con trd trn fin ict pub
+i_mix,0.02 0.25 0.65 0.03 0.00 0.00 0.03 0.02,by sector: agr man con trd trn fin ict pub
+e_mix,0.30 0.25 0.00 0.03 0.25 0.02 0.05 0.10,by sector: agr man con trd trn fin ict pub
+m_mix,0.06 0.80 0.00 0.00 0.08 0.02 0.02 0.02,by sector: agr man con trd trn fin ict pub
+lab_sh,0.30 0.35 0.40 0.30 0.30 0.40 0.35 0.55,by sector: agr man con trd trn fin ict pub
+CAP_TO_HH,0.5,share of capital income paid to households (mixed income)
+GOV_TRF_HH,200.0,"KSh bn, government transfers to households"
+GOV_INT_DOM,300.0,"KSh bn, domestic interest paid to enterprises"
+GOV_INT_ROW,150.0,"KSh bn, external interest"
+ENT_NONTAX,300.0,"KSh bn, non-tax revenue"
+ENT_ROW,100.0,"KSh bn, enterprise factor payments abroad"
+ROW_GOV,50.0,"KSh bn, grants"
+ENT_SAVE,1200.0,"KSh bn, enterprise retained earnings"

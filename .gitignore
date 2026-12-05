@@ -1,0 +1,9 @@
+225*/
+*.lst
+*.gdx
+*.log
+*.lxi
+__pycache__/
+.DS_Store
+gams/multipliers.csv
+gams/f4e_impacts.csv
